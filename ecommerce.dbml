@@ -1,0 +1,73 @@
+Enum order_status {
+  pending
+  paid
+  shipped
+  completed
+  cancelled
+}
+
+Enum payment_status {
+  pending
+  paid
+  failed
+  refunded
+}
+
+Table users {
+  id uuid [pk]
+  name text
+  email text [not null, unique]
+  password_hash text [not null]
+  created_at timestamp
+}
+
+Table products {
+  id uuid [pk]
+  name text [not null]
+  description text
+  price int [not null]
+  stock int [not null]
+  created_at timestamp
+}
+
+Table orders {
+  id uuid [pk]
+  user_id uuid [ref: > users.id, not null]
+  status order_status
+  total int
+  created_at timestamp
+
+  Indexes {
+    user_id
+    status
+  }
+}
+
+Table order_items {
+  id uuid [pk]
+  order_id uuid [ref: > orders.id, not null]
+  product_id uuid [ref: > products.id, not null]
+  quantity int
+  unit_price decimal
+  created_at timestamp
+
+  Indexes {
+    order_id
+    product_id
+  }
+}
+
+Table transactions {
+  id uuid [pk]
+  order_id uuid [ref: - orders.id, unique, not null]
+  status payment_status
+  shipping_address text
+  total_payment decimal
+  payment_method text
+  created_at timestamp
+
+  Indexes {
+    order_id
+    status
+  }
+}

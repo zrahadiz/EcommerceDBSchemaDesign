@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0",
+  "darkMode": true,
+  "gridEnabling": false,
+  "detailLevel": "All",
+  "tablePositions": [
+    {
+      "name": "users",
+      "schemaName": "public",
+      "x": 174.29460116944668,
+      "y": -595.8263396373922
+    },
+    {
+      "name": "products",
+      "schemaName": "public",
+      "x": 220.21967879041273,
+      "y": -329.95926608095886
+    },
+    {
+      "name": "orders",
+      "schemaName": "public",
+      "x": 469.7424004449029,
+      "y": -674.7873948653867
+    },
+    {
+      "name": "order_items",
+      "schemaName": "public",
+      "x": 784.980562965342,
+      "y": -329.95926608095886
+    },
+    {
+      "name": "transactions",
+      "schemaName": "public",
+      "x": 784.980562965342,
+      "y": -620.0672053507268
+    }
+  ],
+  "tableGroupCollapseStates": [],
+  "stickyNoteLayouts": [],
+  "referencePaths": []
+}
